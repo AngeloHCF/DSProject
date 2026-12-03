@@ -1,5 +1,6 @@
 #include <iostream>
 #include <unordered_map>
+#include <cmath>
 
 using namespace std;
 
@@ -10,7 +11,7 @@ long long iterativeF(int);
 long long minBillion();
 long long minMillion();
 void primeFibonacci();
-bool isPrime();
+bool isPrime(long long n);
 
 int main() {
     // Recursive Fibonacci Sequence
@@ -20,6 +21,7 @@ int main() {
     cout << "Smallest Fibonnaci number greater than 1,000,000,000: " << minBillion() << "\n";
     cout << "Recursive: " << recursiveF(n) << "\n";
     cout << "Iterative: " << iterativeF(n) << "\n";
+    primeFibonacci();
 }
 
 long long recursiveF(int n) {
@@ -73,6 +75,30 @@ long long minBillion() {
 
 // Find prime fibonnaci numbers
 void primeFibonacci() {
+    int n = 200;
+    int i = 0;
+    
+    long long first_num = 0;
+    long long last_num = 1;
+    while(i < n) {
+        long long sum = last_num + first_num;
+        first_num = last_num;
+        last_num = sum;
+        if(isPrime(sum))
+            cout << sum << " is prime\n";
+        i++;
+    }
 }
 
-bool pri
+// Checks whether a number is prime or not
+bool isPrime(long long n) {
+    if(n <= 1) return false;
+    if(n == 2) return true;
+    int upperbound = sqrt(n);
+
+    for(int i = 2; i < upperbound; i++) {
+       if(n % i == 0) return false;
+    }
+    return true;
+}
+
