@@ -67,7 +67,7 @@ long long recursiveFMemoization(int n) {
   if (myMap.count(n))
     return myMap[n];
 
-  long long num = recursiveF(n - 1) + recursiveF(n - 2);
+  long long num = recursiveFMemoization(n - 1) + recursiveFMemoization(n - 2);
   myMap[n] = num;
   return myMap[n];
 }
