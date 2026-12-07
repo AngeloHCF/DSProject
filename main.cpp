@@ -88,7 +88,7 @@ long long minMillion() {
   long long first_num = 0;
   long long last_num = 1;
   while (true) {
-    int sum = last_num + first_num;
+    long long sum = last_num + first_num;
     first_num = last_num;
     last_num = sum;
     if (sum > 1000000)
@@ -111,7 +111,7 @@ long long minBillion() {
 
 // Find prime fibonnaci numbers
 void primeFibonacci() {
-  int n = 200;
+  int n = 91;
   int i = 0;
 
   long long first_num = 0;
@@ -132,9 +132,9 @@ bool isPrime(long long n) {
     return false;
   if (n == 2)
     return true;
-  int upperbound = sqrt(n);
+  long long upperbound = sqrt(n);
 
-  for (int i = 2; i < upperbound; i++) {
+  for (long long i = 2; i <= upperbound; i++) {
     if (n % i == 0)
       return false;
   }
