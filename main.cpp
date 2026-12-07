@@ -116,12 +116,27 @@ void primeFibonacci() {
 
   long long first_num = 0;
   long long last_num = 1;
+
+  auto start = steady_clock::now();
+
+  int prime_count = 0;
+
   while (i < n) {
     long long sum = last_num + first_num;
     first_num = last_num;
     last_num = sum;
-    if (isPrime(sum))
+
+    if (isPrime(sum)) {
+      prime_count++;
+      if (prime_count == 10) {
+        auto end = steady_clock::now();
+        duration<double> time = duration_cast<duration<double>>(end - start);
+        cout << "Time to find the first 10 prime numbers is " << time.count()
+             << "\n";
+      }
+
       cout << sum << " is prime\n";
+    }
     i++;
   }
 }
