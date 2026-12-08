@@ -13,17 +13,20 @@ long long iterativeF(int);
 long long recursiveFMemoization(int n);
 long long minBillion();
 long long minMillion();
+void findMilAndBil();
 void primeFibonacci();
 bool isPrime(long long n);
 
 int main() {
-  // Recursive Fibonacci Sequence
+  // Ask the user for a number
   int n;
+  cout << "Enter a number to get the nth Fibonacci term: ";
   cin >> n;
-  cout << "Smallest Fibonnaci number greater than 1,000,000: " << minMillion()
-       << "\n";
-  cout << "Smallest Fibonnaci number greater than 1,000,000,000: "
-       << minBillion() << "\n";
+
+  // Output first greatest number than one million and one billion
+  findMilAndBil();
+
+  // Recursion without memoization
   steady_clock::time_point recursiveT1 = steady_clock::now();
   cout << "Recursive: " << recursiveF(n) << "\n";
   steady_clock::time_point recursiveT2 = steady_clock::now();
@@ -31,6 +34,9 @@ int main() {
       duration_cast<duration<double>>(recursiveT2 - recursiveT1);
   cout << "The amount of time it took for recursion: "
        << recursionTimeSpan.count() << "\n";
+  // Recursion without memoization
+
+  // Iterative
   steady_clock::time_point iterativeT1 = steady_clock::now();
   cout << "Iterative: " << iterativeF(n) << "\n";
   steady_clock::time_point iterativeT2 = steady_clock::now();
@@ -38,6 +44,9 @@ int main() {
       duration_cast<duration<double>>(iterativeT2 - iterativeT1);
   cout << "The amount of time it took for iteration: "
        << iterativeTimeSpan.count() << "\n";
+  // Iterative
+
+  // Recursion Memoization
   steady_clock::time_point recursionFMemT1 = steady_clock::now();
   cout << "Recursion Memoization: " << recursiveFMemoization(n) << "\n";
   steady_clock::time_point recursionFMemT2 = steady_clock::now();
@@ -45,8 +54,17 @@ int main() {
       duration_cast<duration<double>>(recursionFMemT2 - recursionFMemT1);
   cout << "The amount of time it took for recursion with memoization is: "
        << recursionFMemSpan.count() << "\n";
+  // Recursion Memoization
 
-  //   primeFibonacci();
+  // Output all prime fibonacci numbers
+  primeFibonacci();
+}
+
+void findMilAndBil() {
+  cout << "Smallest Fibonnaci number greater than 1,000,000: " << minMillion()
+       << "\n";
+  cout << "Smallest Fibonnaci number greater than 1,000,000,000: "
+       << minBillion() << "\n";
 }
 
 long long recursiveF(int n) {
@@ -128,11 +146,11 @@ void primeFibonacci() {
 
     if (isPrime(sum)) {
       prime_count++;
-      if (prime_count == 10) {
+      if (prime_count % 2 == 0) {
         auto end = steady_clock::now();
         duration<double> time = duration_cast<duration<double>>(end - start);
-        cout << "Time to find the first 10 prime numbers is " << time.count()
-             << "\n";
+        cout << "Time to find the first " << prime_count << " prime numbers is "
+             << time.count() << "\n";
       }
 
       cout << sum << " is prime\n";
