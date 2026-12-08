@@ -23,38 +23,53 @@ int main() {
   cout << "Enter a number to get the nth Fibonacci term: ";
   cin >> n;
 
+  if (n > 0) {
+    cout << "Please enter a positive number";
+    return 1;
+  }
+
   // Output first greatest number than one million and one billion
   findMilAndBil();
 
   // Recursion without memoization
   steady_clock::time_point recursiveT1 = steady_clock::now();
-  cout << "Recursive: " << recursiveF(n) << "\n";
+  long long recursiveResult = recursiveF(n);
   steady_clock::time_point recursiveT2 = steady_clock::now();
-  duration<double> recursionTimeSpan =
-      duration_cast<duration<double>>(recursiveT2 - recursiveT1);
-  cout << "The amount of time it took for recursion: "
-       << recursionTimeSpan.count() << "\n";
+
+  cout << "Recursive: " << recursiveResult << "\n";
   // Recursion without memoization
 
   // Iterative
   steady_clock::time_point iterativeT1 = steady_clock::now();
-  cout << "Iterative: " << iterativeF(n) << "\n";
+  long long iterativeResult = iterativeF(n);
   steady_clock::time_point iterativeT2 = steady_clock::now();
-  duration<double> iterativeTimeSpan =
-      duration_cast<duration<double>>(iterativeT2 - iterativeT1);
-  cout << "The amount of time it took for iteration: "
-       << iterativeTimeSpan.count() << "\n";
+
+  cout << "Iterative: " << iterativeResult << "\n";
   // Iterative
 
   // Recursion Memoization
   steady_clock::time_point recursionFMemT1 = steady_clock::now();
-  cout << "Recursion Memoization: " << recursiveFMemoization(n) << "\n";
+  long long recursiveMemResult = recursiveFMemoization(n);
   steady_clock::time_point recursionFMemT2 = steady_clock::now();
+  cout << "Recursion Memoization: " << recursiveMemResult << "\n";
+  // Recursion Memoization
+
+  // Output fibonacci time results
+  duration<double> recursionTimeSpan =
+      duration_cast<duration<double>>(recursiveT2 - recursiveT1);
+  cout << "The amount of time it took for recursion: "
+       << recursionTimeSpan.count() << "\n";
+
+  duration<double> iterativeTimeSpan =
+      duration_cast<duration<double>>(iterativeT2 - iterativeT1);
+  cout << "The amount of time it took for iteration: "
+       << iterativeTimeSpan.count() << "\n";
+
   duration<double> recursionFMemSpan =
       duration_cast<duration<double>>(recursionFMemT2 - recursionFMemT1);
   cout << "The amount of time it took for recursion with memoization is: "
        << recursionFMemSpan.count() << "\n";
-  // Recursion Memoization
+  // Output fibonacci time results
 
   // Output all prime fibonacci numbers
   primeFibonacci();
@@ -119,7 +134,7 @@ long long minBillion() {
   long long first_num = 0;
   long long last_num = 1;
   while (true) {
-    int sum = last_num + first_num;
+    long long sum = last_num + first_num;
     first_num = last_num;
     last_num = sum;
     if (sum > 1000000000)
