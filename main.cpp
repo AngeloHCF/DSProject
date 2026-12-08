@@ -21,10 +21,9 @@ int main() {
   // Ask the user for a number
   int n;
   cout << "Enter a number to get the nth Fibonacci term: ";
-  cin >> n;
 
-  if (n > 0) {
-    cout << "Please enter a positive number";
+  if (!(cin >> n) || n < 0 || n > 91) {
+    cout << "Please enter a nonnegative integer.\n";
     return 1;
   }
 
@@ -32,11 +31,21 @@ int main() {
   findMilAndBil();
 
   // Recursion without memoization
-  steady_clock::time_point recursiveT1 = steady_clock::now();
-  long long recursiveResult = recursiveF(n);
-  steady_clock::time_point recursiveT2 = steady_clock::now();
+  if (n <= 45) {
 
-  cout << "Recursive: " << recursiveResult << "\n";
+    steady_clock::time_point recursiveT1 = steady_clock::now();
+    long long recursiveResult = recursiveF(n);
+    steady_clock::time_point recursiveT2 = steady_clock::now();
+
+    cout << "Recursive: " << recursiveResult << "\n";
+
+    duration<double> recursionTimeSpan =
+        duration_cast<duration<double>>(recursiveT2 - recursiveT1);
+    cout << "The amount of time it took for recursion: "
+         << recursionTimeSpan.count() << "\n";
+  } else {
+    cout << "Ordinary recursion skipped due to excessive execution time.\n";
+  }
   // Recursion without memoization
 
   // Iterative
@@ -51,14 +60,11 @@ int main() {
   steady_clock::time_point recursionFMemT1 = steady_clock::now();
   long long recursiveMemResult = recursiveFMemoization(n);
   steady_clock::time_point recursionFMemT2 = steady_clock::now();
+
   cout << "Recursion Memoization: " << recursiveMemResult << "\n";
   // Recursion Memoization
 
   // Output fibonacci time results
-  duration<double> recursionTimeSpan =
-      duration_cast<duration<double>>(recursiveT2 - recursiveT1);
-  cout << "The amount of time it took for recursion: "
-       << recursionTimeSpan.count() << "\n";
 
   duration<double> iterativeTimeSpan =
       duration_cast<duration<double>>(iterativeT2 - iterativeT1);
